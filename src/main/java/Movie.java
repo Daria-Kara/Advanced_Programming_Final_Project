@@ -6,23 +6,7 @@ public class Movie extends Anime {
         this.runtimeInMinutes = runtimeInMinutes;
     }
 
-    public String getTitle() {
-        return title;
-    }
-
-    public int getYear() {
-        return year;
-    }
-
-    public String getSynopsis() {
-        return synopsis;
-    }
-
-    public String getGenres () {
-        return genres;
-    }
-
-    public String getruntimeInMinutes () {
+    public int getruntimeInMinutes () {
         return runtimeInMinutes;
     }
 }

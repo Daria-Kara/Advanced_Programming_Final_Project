@@ -8,27 +8,11 @@ public class TVSeries extends Anime {
         this.episodeLength = episodeLength;
     }
 
-    public String getTitle() {
-        return title;
-    }
-
-    public int getYear() {
-        return year;
-    }
-
-    public String getSynopsis() {
-        return synopsis;
-    }
-
-    public String getGenres () {
-        return genres;
-    }
-
-    public String getEpisodes () {
+    public int getEpisodes () {
         return episodes;
     }
 
-    public String getEpisodeLengths () {
+    public int getEpisodeLengths () {
         return episodeLength;
     }
 }
