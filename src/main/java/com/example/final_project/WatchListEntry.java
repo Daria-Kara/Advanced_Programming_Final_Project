@@ -9,3 +9,7 @@ public class WatchListEntry {
         this.episodesWatched = episodesWatched;
     }
 }
+
+
+
+}
