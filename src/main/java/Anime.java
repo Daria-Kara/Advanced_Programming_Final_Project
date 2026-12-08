@@ -1,17 +1,30 @@
 public abstract class Anime {
-    public static void main(String[] args) {
-        private String title;
-        private int year;
-        private String synopsis;
-        private String genres;
-        private int episodesCount;
+    private String title;
+    private int year;
+    private String synopsis;
+    private String genres;
 
-    public Anime(String title, int year, String synopsis, String genres, int episodesCount) {
+    public Anime(String title, int year, String synopsis, String genres) {
             this.title = title;
             this.year = year;
             this.synopsis = synopsis;
             this.genres = genres;
-            this.episodesCount = episodesCount;
-        }
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public int getYear() {
+        return year;
+    }
+
+    public String getSynopsis() {
+        return synopsis;
+    }
+
+    public String getGenres () {
+        return genres;
     }
 }
+
