@@ -1,3 +1,5 @@
+package com.example.final_project;
+
 public abstract class Anime {
     private String title;
     private int year;

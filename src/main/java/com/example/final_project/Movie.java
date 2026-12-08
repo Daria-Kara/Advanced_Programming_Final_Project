@@ -1,3 +1,5 @@
+package com.example.final_project;
+
 public class Movie extends Anime {
     private int runtimeInMinutes;
 

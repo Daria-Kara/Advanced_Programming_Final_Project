@@ -1,8 +1,10 @@
-public class OVA extends Anime {
+package com.example.final_project;
+
+public class TVSeries extends Anime {
     private int episodes;
     private int episodeLength;
 
-    public OVA (String title, int year, String synopsis, String genres, int episodes, int episodeLength) {
+    public TVSeries (String title, int year, String synopsis, String genres, int episodes, int episodeLength) {
         super(title, year, synopsis, genres);
         this.episodes = episodes;
         this.episodeLength = episodeLength;

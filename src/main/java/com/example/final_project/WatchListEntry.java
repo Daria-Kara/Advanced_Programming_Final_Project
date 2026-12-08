@@ -1,3 +1,5 @@
+package com.example.final_project;
+
 public class WatchListEntry {
     private Integer score;
     private int episodesWatched;
