@@ -14,7 +14,12 @@ public class OVA extends Anime {
         return episodes;
     }
 
-    public int getEpisodeLengths () {
+    public int getEpisodeLength () {
         return episodeLength;
+    }
+
+    @Override
+    public int getTotalDuration () {
+        return episodes * episodeLength;
     }
 }

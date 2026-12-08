@@ -28,5 +28,7 @@ public abstract class Anime {
     public String getGenres () {
         return genres;
     }
+
+    public abstract int getTotalDuration();
 }
 

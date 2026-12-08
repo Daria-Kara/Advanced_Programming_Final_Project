@@ -8,7 +8,12 @@ public class Movie extends Anime {
         this.runtimeInMinutes = runtimeInMinutes;
     }
 
-    public int getruntimeInMinutes () {
+    public int getRuntimeInMinutes () {
+        return runtimeInMinutes;
+    }
+
+    @Override
+    public int getTotalDuration () {
         return runtimeInMinutes;
     }
 }
