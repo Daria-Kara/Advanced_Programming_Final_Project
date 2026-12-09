@@ -18,6 +18,7 @@ public class Main {
             System.out.println(a1.getTitle() + ": " + a1.getTotalDuration() + " minutes");
         }
 
+
         WatchListEntry entry1 = new WatchListEntry(m1);
 
         try {
@@ -34,6 +35,25 @@ public class Main {
             entry1.setStatus("An-Hald"); // Typo
         } catch (InvalidStatusException e) {
             System.out.println(e.getMessage() + " (entered invalid status " + e.getStatus() + ").");
+        }
+
+        try {
+            entry1.setEpisodesWatched(1);
+            System.out.println("Episodes watched: " + entry1.getEpisodesWatched());
+            entry1.setEpisodesWatched(8);
+        } catch (InvalidEpisodesException e) {
+            System.out.println(e.getMessage() + " (entered invalid number of episodes " + e.getEpisodesWatched() + ").");
+        }
+
+
+        WatchListEntry entry2 = new WatchListEntry(t1);
+
+        try {
+            entry2.setEpisodesWatched(12);
+            System.out.println("Episodes watched: " + entry2.getEpisodesWatched());
+            entry2.setEpisodesWatched(50);
+        } catch (InvalidEpisodesException e) {
+            System.out.println(e.getMessage() + " (entered invalid number of episodes " + e.getEpisodesWatched() + ").");
         }
     }
 }
