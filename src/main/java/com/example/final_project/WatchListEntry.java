@@ -5,15 +5,48 @@ public class WatchListEntry {
     private int episodesWatched;
     private Anime anime;
     private String status;
+    private static final String[] validStatus = {"Watching", "Completed", "On-Hold", "Dropped", "Plan to Watch"};
 
-    public WatchListEntry (Integer score, int episodesWatched) {
-        this.score = score;
-        this.episodesWatched = episodesWatched;
+
+    public WatchListEntry (Anime anime) {
+        this.score = null;
+        this.episodesWatched = 0;
         this.anime = anime;
-        this.status =
+        this.status = "Plan to Watch";
+    }
+
+    public Integer getScore() {
+        return score;
+    }
+
+    public int getEpisodesWatched() {
+        return episodesWatched;
+    }
+
+    public Anime getAnime() {
+        return anime;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setScore(Integer score) throws InvalidScoreException{
+        if (score != null && (score < 1 || score > 10)) {
+            throw new InvalidScoreException("Score needs to either be null or between 1 and 10.", score);
+        }
+        this.score = score;
+    }
+
+    public void setStatus(String status) throws InvalidStatusException {
+        for (String s : validStatus) {
+            if (s.equals(status)) {
+                this.status = status;
+                return;
+            }
+        }
+        throw new InvalidStatusException("Status needs to be Watching, Completed, On-Hold, Dropped or Plan to Watch", status);
     }
 }
 
 
-
-}
