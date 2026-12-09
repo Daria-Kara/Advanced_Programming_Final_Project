@@ -33,7 +33,7 @@ public class WatchListEntry {
 
     public void setScore(Integer score) throws InvalidScoreException{
         if (score != null && (score < 1 || score > 10)) {
-            throw new InvalidScoreException("Score needs to either be null or between 1 and 10.", score);
+            throw new InvalidScoreException("Score needs to either be null or between 1 and 10", score);
         }
         this.score = score;
     }
@@ -46,6 +46,13 @@ public class WatchListEntry {
             }
         }
         throw new InvalidStatusException("Status needs to be Watching, Completed, On-Hold, Dropped or Plan to Watch", status);
+    }
+
+    public void setEpisodesWatched(int episodesWatched) throws InvalidEpisodesException{
+        if (episodesWatched < 0 || episodesWatched > anime.getTotalEpisodes()) {
+            throw new InvalidEpisodesException("Episode count needs to be 0 or more, and not more than the total episode count", episodesWatched);
+        }
+        this.episodesWatched = episodesWatched;
     }
 }
 

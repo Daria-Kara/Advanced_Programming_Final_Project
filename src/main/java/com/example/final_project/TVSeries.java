@@ -22,4 +22,9 @@ public class TVSeries extends Anime {
     public int getTotalDuration () {
         return episodes * episodeLength;
     }
+
+    @Override
+    public int getTotalEpisodes () {
+        return episodes;
+    }
 }

@@ -30,5 +30,7 @@ public abstract class Anime {
     }
 
     public abstract int getTotalDuration();
+
+    public abstract int getTotalEpisodes();
 }
 

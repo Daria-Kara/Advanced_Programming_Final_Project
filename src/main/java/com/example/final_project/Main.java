@@ -17,5 +17,23 @@ public class Main {
         for (Anime a1 : database) {
             System.out.println(a1.getTitle() + ": " + a1.getTotalDuration() + " minutes");
         }
+
+        WatchListEntry entry1 = new WatchListEntry(m1);
+
+        try {
+            entry1.setScore(5);
+            System.out.println("Score: " + entry1.getScore());
+            entry1.setScore(13); // Invalid score here
+        } catch (InvalidScoreException e) {
+            System.out.println(e.getMessage() + " (entered invalid score " + e.getScore() + ").");
+        }
+
+        try {
+            entry1.setStatus("On-Hold");
+            System.out.println("Status: " + entry1.getStatus());
+            entry1.setStatus("An-Hald"); // Typo
+        } catch (InvalidStatusException e) {
+            System.out.println(e.getMessage() + " (entered invalid status " + e.getStatus() + ").");
+        }
     }
 }

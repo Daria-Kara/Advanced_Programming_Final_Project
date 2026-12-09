@@ -16,4 +16,9 @@ public class Movie extends Anime {
     public int getTotalDuration () {
         return runtimeInMinutes;
     }
+
+    @Override
+    public int getTotalEpisodes () {
+        return 1;
+    }
 }
