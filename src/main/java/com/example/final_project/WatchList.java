@@ -11,30 +11,28 @@ public class WatchList {
     }
 
     public void addAnime (Anime anime) throws DuplicateAnimeException {
-        for (List<WatchListEntry> entry: entries) {
-            if ((entries.getAnime().getTitle()).equalsIgnoreCase) {
-                throw new DuplicateAnimeException("This anime is already in your list.");
+        for (WatchListEntry entry: entries) {
+            if (entry.getAnime().getTitle().equalsIgnoreCase(anime.getTitle())) {
+                throw new DuplicateAnimeException("This anime is already in your list.", anime.getTitle());
             }
         }
-        List<WatchListEntry> anime = new WatchListEntry(anime);
-        this.entries = entries;
+        WatchListEntry newEntry = new WatchListEntry(anime);
+        entries.add(newEntry);
+
     }
 
     public WatchListEntry searchByTitle (String title) throws AnimeNotFoundException {
-        for (List<WatchListEntry> entry : entries) {
-            if ((entries.getAnime().getTitle()).equalsIgnoreCase) {
-                this.entries = entries;
+        for (WatchListEntry entry : entries) {
+            if (entry.getAnime().getTitle().equalsIgnoreCase(title)) {
+                return entry;
             }
         }
-        throw new AnimeNotFoundException("This anime is not found.");
+        throw new AnimeNotFoundException("This anime is not found.", title);
     }
 
     public void removeAnime (String title) throws AnimeNotFoundException {
-        searchByTitle(title);
-        entries.remove(title);
-        if (//title doesn't exist) {
-
-        throw new AnimeNotFoundException("This anime is not found.");
+        WatchListEntry entry = searchByTitle(title);
+        entries.remove(entry);
     }
 
     public List<WatchListEntry> getEntries() {
