@@ -1,22 +1,10 @@
 package com.example.final_project;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class Main {
     public static void main(String[] args) {
         Movie m1 = new Movie("One Piece Film: Red", 2022, "Pirate movie.", "Action", 115);
         TVSeries t1 = new TVSeries("Ao no Hako", 2024, "Girl playing badminton, boy playing basketball.", "Romance", 24, 20);
         OVA o1 = new OVA("Kekkai Sensen: Ousama no Restaurant no Ousama", 2016, "A lot of fights.", "Action", 1, 20);
-
-        List<Anime> database = new ArrayList<>();
-        database.add(m1);
-        database.add(t1);
-        database.add(o1);
-
-        for (Anime a1 : database) {
-            System.out.println(a1.getTitle() + ": " + a1.getTotalDuration() + " minutes");
-        }
 
 
         WatchListEntry entry1 = new WatchListEntry(m1);
@@ -55,5 +43,61 @@ public class Main {
         } catch (InvalidEpisodesException e) {
             System.out.println(e.getMessage() + " (entered invalid number of episodes " + e.getEpisodesWatched() + ").");
         }
+
+
+        WatchList myList = new WatchList();
+
+        try {
+            myList.addAnime(m1);
+            myList.addAnime(t1);
+            myList.addAnime(o1);
+            System.out.println("Added 3 anime to the list.");
+        } catch (DuplicateAnimeException e) {
+            System.out.println(e.getMessage() + " (" + e.getTitle() + ").");
+        }
+
+        try {
+            myList.addAnime(m1);
+            System.out.println("Duplicate anime.");
+        } catch (DuplicateAnimeException e) {
+            System.out.println(e.getMessage() + " (" + e.getTitle() + ").");
+        }
+
+        try {
+            myList.searchByTitle("ao no hako");
+            System.out.println("Anime found.");
+        } catch (AnimeNotFoundException e) {
+            System.out.println(e.getMessage() + " (" + e.getTitle() + ").");
+        }
+
+
+        try {
+            myList.searchByTitle("Aaaaa");
+            System.out.println("This anime doesn't exist.");
+        } catch (AnimeNotFoundException e) {
+            System.out.println(e.getMessage() + " (" + e.getTitle() + ").");
+        }
+
+        try {
+            myList.removeAnime("One Piece Film: Red");
+            System.out.println("Anime removed.");
+        } catch (AnimeNotFoundException e) {
+            System.out.println(e.getMessage() + " (" + e.getTitle() + ").");
+        }
+
+
+        try {
+            myList.removeAnime("one piece film: red");
+            System.out.println("Anime removed.");
+        } catch (AnimeNotFoundException e) {
+            System.out.println(e.getMessage() + " (" + e.getTitle() + ").");
+        }
+
+
+        for (WatchListEntry entry : myList.getEntries()) {
+            System.out.println(entry.getAnime().getTitle() + " | " + entry.getStatus() + " : " + entry.getAnime().getTotalDuration());
+        }
+
     }
+
 }
