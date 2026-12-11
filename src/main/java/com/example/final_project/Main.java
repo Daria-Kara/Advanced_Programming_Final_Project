@@ -1,5 +1,7 @@
 package com.example.final_project;
 
+import java.io.IOException;
+
 public class Main {
     public static void main(String[] args) {
         Movie m1 = new Movie("One Piece Film: Red", 2022, "Pirate movie.", "Action", 115);
@@ -98,6 +100,25 @@ public class Main {
             System.out.println(entry.getAnime().getTitle() + " | " + entry.getStatus() + " : " + entry.getAnime().getTotalDuration());
         }
 
+
+        FileStorage storage = new FileStorage();
+
+        try {
+            WatchListEntry e1 = myList.searchByTitle("Ao no Hako");
+            e1.setStatus("On-Hold");
+            e1.setScore(9);
+            e1.setEpisodesWatched(15);
+        } catch (AnimeNotFoundException | InvalidStatusException
+                | InvalidScoreException | InvalidEpisodesException e) {
+            System.out.println(e.getMessage());
+        }
+
+        try {
+            storage.save(myList, "watchlist.txt");
+            System.out.println("List saved.");
+        } catch (IOException e) {
+            System.out.println("Couldn't save: " + e.getMessage());
+        }
     }
 
 }
