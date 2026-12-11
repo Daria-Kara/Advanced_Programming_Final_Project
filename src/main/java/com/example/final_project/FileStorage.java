@@ -1,9 +1,6 @@
 package com.example.final_project;
 
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
-
+import java.io.*;
 
 public class FileStorage {
     public void save(WatchList list, String filename) throws IOException {
@@ -43,5 +40,38 @@ public class FileStorage {
         }
 
         bw.close();
+    }
+
+    public WatchList load(String filename) throws IOException {
+        WatchList list = new WatchList();
+        BufferedReader br = new BufferedReader(new FileReader(filename));
+
+        Anime anime = null;
+        String line;
+        while ((line = br.readLine()) != null) {
+            String[] parts = line.split("\\|");
+            if (parts[0].equals("Movie")) {
+                anime = new Movie(parts[1], Integer.parseInt(parts[2]), parts[3],
+                        parts[4], Integer.parseInt(parts[5]), parts[6],
+                        Integer.parseInt(parts[7]),Integer.parseInt(parts[8]));
+            } else if (parts[0].equals("TVSeries")) {
+                anime = new TVSeries(parts[1], Integer.parseInt(parts[2]), parts[3],
+                        parts[4], Integer.parseInt(parts[5]), Integer.parseInt(parts[6]),
+                        parts[7], Integer.parseInt(parts[8]), Integer.parseInt(parts[9]));
+            } else if (parts[0].equals("OVA")) {
+                anime = new OVA(parts[1], Integer.parseInt(parts[2]), parts[3],
+                        parts[4], Integer.parseInt(parts[5]), Integer.parseInt(parts[6]),
+                        parts[7], Integer.parseInt(parts[8]), Integer.parseInt(parts[9]));
+            }
+
+            list.addAnime(anime);
+            WatchListEntry entry = list.searchByTitle(anime.getTitle());
+            entry.setStatus();
+            entry.setScore();
+            entry.setEpisodesWatched();
+        }
+
+        br.close();
+        return list;
     }
 }
