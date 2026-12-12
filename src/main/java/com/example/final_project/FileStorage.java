@@ -46,29 +46,55 @@ public class FileStorage {
         WatchList list = new WatchList();
         BufferedReader br = new BufferedReader(new FileReader(filename));
 
-        Anime anime = null;
+
         String line;
         while ((line = br.readLine()) != null) {
-            String[] parts = line.split("\\|");
-            if (parts[0].equals("Movie")) {
-                anime = new Movie(parts[1], Integer.parseInt(parts[2]), parts[3],
-                        parts[4], Integer.parseInt(parts[5]), parts[6],
-                        Integer.parseInt(parts[7]),Integer.parseInt(parts[8]));
-            } else if (parts[0].equals("TVSeries")) {
-                anime = new TVSeries(parts[1], Integer.parseInt(parts[2]), parts[3],
-                        parts[4], Integer.parseInt(parts[5]), Integer.parseInt(parts[6]),
-                        parts[7], Integer.parseInt(parts[8]), Integer.parseInt(parts[9]));
-            } else if (parts[0].equals("OVA")) {
-                anime = new OVA(parts[1], Integer.parseInt(parts[2]), parts[3],
-                        parts[4], Integer.parseInt(parts[5]), Integer.parseInt(parts[6]),
-                        parts[7], Integer.parseInt(parts[8]), Integer.parseInt(parts[9]));
-            }
 
-            list.addAnime(anime);
-            WatchListEntry entry = list.searchByTitle(anime.getTitle());
-            entry.setStatus();
-            entry.setScore();
-            entry.setEpisodesWatched();
+            try {
+                Anime anime = null;
+                String[] parts = line.split("\\|");
+                if (parts[0].equals("Movie")) {
+                    anime = new Movie(parts[1], Integer.parseInt(parts[2]), parts[3],
+                            parts[4], Integer.parseInt(parts[5]));
+                    list.addAnime(anime);
+                    WatchListEntry entry = list.searchByTitle(anime.getTitle());
+                    entry.setStatus(parts[6]);
+                    if (!parts[7].equals("null")) {
+                        entry.setScore(Integer.parseInt(parts[7]));
+                    }
+                    entry.setEpisodesWatched(Integer.parseInt(parts[8]));
+
+                } else if (parts[0].equals("TVSeries")) {
+                    anime = new TVSeries(parts[1], Integer.parseInt(parts[2]), parts[3],
+                            parts[4], Integer.parseInt(parts[5]), Integer.parseInt(parts[6]));
+                    list.addAnime(anime);
+                    WatchListEntry entry = list.searchByTitle(anime.getTitle());
+                    entry.setStatus(parts[7]);
+                    if (!parts[8].equals("null")) {
+                        entry.setScore(Integer.parseInt(parts[8]));
+                    }
+                    entry.setEpisodesWatched(Integer.parseInt(parts[9]));
+
+                } else if (parts[0].equals("OVA")) {
+                    anime = new OVA(parts[1], Integer.parseInt(parts[2]), parts[3],
+                            parts[4], Integer.parseInt(parts[5]), Integer.parseInt(parts[6]));
+                    list.addAnime(anime);
+                    WatchListEntry entry = list.searchByTitle(anime.getTitle());
+                    entry.setStatus(parts[7]);
+                    if (!parts[8].equals("null")) {
+                        entry.setScore(Integer.parseInt(parts[8]));
+                    }
+                    entry.setEpisodesWatched(Integer.parseInt(parts[9]));
+                } else {
+                    System.out.println("Could not identify anime type, line skipped.");
+                }
+
+            } catch (DuplicateAnimeException | AnimeNotFoundException |
+                     InvalidStatusException | InvalidScoreException
+                     | InvalidEpisodesException | NumberFormatException |
+                     ArrayIndexOutOfBoundsException e) {
+                System.out.println("Line skipped: " + line + " (" + e.getMessage() + ").");
+            }
         }
 
         br.close();
