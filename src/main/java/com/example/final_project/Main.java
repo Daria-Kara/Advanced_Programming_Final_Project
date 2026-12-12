@@ -119,6 +119,16 @@ public class Main {
         } catch (IOException e) {
             System.out.println("Couldn't save: " + e.getMessage());
         }
+
+
+        try {
+            myList = storage.load("watchlist.txt");
+            System.out.println("Loaded the list.");
+        } catch (FileNotFoundException e) {
+            System.out.println("No saved list found, opening an empty one.");
+        } catch (IOException e) {
+            System.out.println("File not read: " + e.getMessage());
+        }
     }
 
 }
