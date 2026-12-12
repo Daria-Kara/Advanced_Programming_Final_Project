@@ -66,18 +66,7 @@ public class Menu {
             System.out.println("The list is empty.");
         } else {
             for (WatchListEntry entry : watchList.getEntries()) {
-                System.out.println();
-                System.out.println("Title: " + entry.getAnime().getTitle());
-                System.out.println("Status: " + entry.getStatus());
-
-                if (entry.getScore() == null) {
-                    System.out.println("Score: N/A");
-                } else {
-                    System.out.println("Score: " + entry.getScore());
-                }
-
-                System.out.println("Episode watched out of total episodes: " + entry.getEpisodesWatched() + "/" + entry.getAnime().getTotalEpisodes());
-                System.out.println("Total duration: " + entry.getAnime().getTotalDuration());
+                printEntry(entry);
             }
         }
     }
@@ -88,10 +77,25 @@ public class Menu {
 
         try {
             WatchListEntry entry = watchList.searchByTitle(title);
-            System.out.println("Anime found: " + title);
+            printEntry(entry);
         } catch (AnimeNotFoundException e) {
             System.out.println(e.getMessage());
         }
+    }
+
+    private void printEntry(WatchListEntry entry) {
+        System.out.println();
+        System.out.println("Title: " + entry.getAnime().getTitle());
+        System.out.println("Status: " + entry.getStatus());
+
+        if (entry.getScore() == null) {
+            System.out.println("Score: N/A");
+        } else {
+            System.out.println("Score: " + entry.getScore());
+        }
+
+        System.out.println("Episode watched out of total episodes: " + entry.getEpisodesWatched() + "/" + entry.getAnime().getTotalEpisodes());
+        System.out.println("Total duration: " + entry.getAnime().getTotalDuration());
     }
 
     private void setStatus() {
