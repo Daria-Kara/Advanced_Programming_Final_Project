@@ -94,7 +94,7 @@ public class Menu {
             System.out.println("Score: " + entry.getScore());
         }
 
-        System.out.println("Episode watched out of total episodes: " + entry.getEpisodesWatched() + "/" + entry.getAnime().getTotalEpisodes());
+        System.out.println("Episodes watched out of total episodes: " + entry.getEpisodesWatched() + "/" + entry.getAnime().getTotalEpisodes());
         System.out.println("Total duration: " + entry.getAnime().getTotalDuration());
     }
 
@@ -116,7 +116,34 @@ public class Menu {
     }
 
     private void setScore() {
+        System.out.print("Write the title to search for: ");
+        String title = scanner.nextLine();
 
+        System.out.println("The valid scores are: 1-10 or NA (no score).");
+        System.out.print("Write the new score: ");
+        String newScore = scanner.nextLine();
+
+        try {
+            WatchListEntry entry = watchList.searchByTitle(title);
+            Integer score = null;
+            if (!newScore.equalsIgnoreCase("NA") && !newScore.isEmpty()) {
+                score = Integer.parseInt(newScore);
+            }
+            entry.setScore(score);
+
+            String scoreTextForm;
+            if (score == null) {
+                scoreTextForm = "N/A";
+            } else {
+                scoreTextForm = "" + score;
+            }
+
+            System.out.println("The score of " + entry.getAnime().getTitle() + " successfully changed to " + scoreTextForm);
+        } catch (AnimeNotFoundException | InvalidScoreException e) {
+            System.out.println(e.getMessage());
+        } catch (NumberFormatException e) {
+            System.out.println("Enter a whole number 1-10 or NA.");
+        }
     }
 
     private void setEpisodesWatched() {
