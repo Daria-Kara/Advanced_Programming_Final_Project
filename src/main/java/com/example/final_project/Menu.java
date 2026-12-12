@@ -9,46 +9,46 @@ public class Menu {
     private FileStorage storage;
     private Scanner scanner;
 
-    public Menu(WatchList watchlist, List<Anime> catalog, FileStorage storage, Scanner scanner) {
+    public Menu(WatchList watchList, List<Anime> catalog, FileStorage storage, Scanner scanner) {
         this.scanner = scanner;
         this.storage = storage;
         this.catalog = catalog;
-        this.watchList = watchlist;
+        this.watchList = watchList;
     }
 
-    public void printMenu() {
-
-    }
-
-    public void addFromCatalog () {
+    private void printMenu() {
 
     }
 
-    public void viewList() {
+    private void addFromCatalog () {
 
     }
 
-    public void searchByTitle () {
+    private void viewList() {
 
     }
 
-    public void setStatus () {
+    private void searchByTitle () {
 
     }
 
-    public void setScore() {
+    private void setStatus () {
 
     }
 
-    public void setEpisodesWatched() {
+    private void setScore() {
 
     }
 
-    public void removeAnime() {
+    private void setEpisodesWatched() {
 
     }
 
-    public void saveAndExit () {
+    private void removeAnime() {
+
+    }
+
+    private void saveAndExit () {
 
     }
 
