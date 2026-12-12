@@ -1,6 +1,6 @@
 package com.example.final_project;
 
-import java.io.IOException;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -19,7 +19,6 @@ public class Menu {
     }
 
 
-
     private void printMenu() {
         System.out.println();
         System.out.println("The Anime List");
@@ -35,93 +34,117 @@ public class Menu {
     }
 
     private void addFromCatalog() {
-
-    }
-
-    private void viewList() {
-        if (watchList.getEntries().isEmpty()) {
-            System.out.println("The list is empty.");
-        } else {
-            for (WatchListEntry entry : watchList.getEntries()) {
-                System.out.println();
-                System.out.println("Title: " + entry.getAnime().getTitle());
-                System.out.println("Status: " + entry.getStatus());
-
-                if (entry.getScore() == null) {
-                    System.out.println("Score: N/A");
-                } else {
-                    System.out.println("Score: " + entry.getScore());
-                }
-
-                System.out.println("Episode watched out of total episodes: " + entry.getEpisodesWatched() + "/" + entry.getAnime().getTotalEpisodes());
-                System.out.println("Total duration: " + entry.getAnime().getTotalDuration());
-            }
+        for (int i = 0; i < catalog.size(); i++) {
+            System.out.println((i + 1) + ". " + catalog.get(i).getTitle());
         }
-    }
 
-    private void searchByTitle() {
+        System.out.print("Write the number for the anime that you want to add: ");
+        String input = scanner.nextLine();
 
-    }
-
-    private void setStatus() {
-
-    }
-
-    private void setScore() {
-
-    }
-
-    private void setEpisodesWatched() {
-
-    }
-
-    private void removeAnime() {
-
-    }
-
-    private void saveAndExit() {
         try {
-            storage.save(watchList, "watchlist.txt");
-            System.out.println("List saved.");
-        } catch (IOException e) {
-            System.out.println("Couldn't save the list. (" + e.getMessage() + ").");
+            int number = Integer.parseInt(input);
+            if (number < 1 || number > catalog.size()) {
+                System.out.print("Choose a number between 1 and " + catalog.size() + ".");
+                return;
+            }
+
+            Anime chosen = catalog.get(number - 1);
+            watchList.addAnime(chosen);
+
+            System.out.println(chosen.getTitle() + " was added to the list.");
+
+        } catch (NumberFormatException e) {
+            System.out.println("Enter a number.");
+        } catch (DuplicateAnimeException e) {
+            System.out.println(e.getMessage());
         }
     }
 
-    public void run() {
-        boolean running = true;
-        while (running) {
-            printMenu();
-            String options = scanner.nextLine();
-            switch (options) {
-                case "1":
-                    addFromCatalog();
-                    break;
-                case "2":
-                    viewList();
-                    break;
-                case "3":
-                    searchByTitle();
-                    break;
-                case "4":
-                    setStatus();
-                    break;
-                case "5":
-                    setScore();
-                    break;
-                case "6":
-                    setEpisodesWatched();
-                    break;
-                case "7":
-                    removeAnime();
-                    break;
-                case "8":
-                    saveAndExit();
-                    running = false;
-                    break;
-                default:
-                    System.out.println("Choose a number: 1-8.");
+
+private void viewList() {
+    if (watchList.getEntries().isEmpty()) {
+        System.out.println("The list is empty.");
+    } else {
+        for (WatchListEntry entry : watchList.getEntries()) {
+            System.out.println();
+            System.out.println("Title: " + entry.getAnime().getTitle());
+            System.out.println("Status: " + entry.getStatus());
+
+            if (entry.getScore() == null) {
+                System.out.println("Score: N/A");
+            } else {
+                System.out.println("Score: " + entry.getScore());
             }
+
+            System.out.println("Episode watched out of total episodes: " + entry.getEpisodesWatched() + "/" + entry.getAnime().getTotalEpisodes());
+            System.out.println("Total duration: " + entry.getAnime().getTotalDuration());
         }
     }
+}
+
+private void searchByTitle() {
+
+}
+
+private void setStatus() {
+
+}
+
+private void setScore() {
+
+}
+
+private void setEpisodesWatched() {
+
+}
+
+private void removeAnime() {
+
+}
+
+private void saveAndExit() {
+    try {
+        storage.save(watchList, "watchlist.txt");
+        System.out.println("List saved.");
+    } catch (IOException e) {
+        System.out.println("Couldn't save the list. (" + e.getMessage() + ").");
+    }
+}
+
+public void run() {
+    boolean running = true;
+    while (running) {
+        printMenu();
+        String options = scanner.nextLine();
+        switch (options) {
+            case "1":
+                addFromCatalog();
+                break;
+            case "2":
+                viewList();
+                break;
+            case "3":
+                searchByTitle();
+                break;
+            case "4":
+                setStatus();
+                break;
+            case "5":
+                setScore();
+                break;
+            case "6":
+                setEpisodesWatched();
+                break;
+            case "7":
+                removeAnime();
+                break;
+            case "8":
+                saveAndExit();
+                running = false;
+                break;
+            default:
+                System.out.println("Choose a number: 1-8.");
+        }
+    }
+}
 }
