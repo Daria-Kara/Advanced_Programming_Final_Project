@@ -1,5 +1,7 @@
 package com.example.final_project;
 
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -16,23 +18,52 @@ public class Menu {
         this.watchList = watchList;
     }
 
-    private void printMenu() {
 
+
+    private void printMenu() {
+        System.out.println();
+        System.out.println("The Anime List");
+        System.out.println("Choose an option: ");
+        System.out.println("Option 1: Add the anime");
+        System.out.println("Option 2: View the list");
+        System.out.println("Option 3: Search by title");
+        System.out.println("Option 4: Set the status");
+        System.out.println("Option 5: Set the score");
+        System.out.println("Option 6: Set the episodes watched");
+        System.out.println("Option 7: Remove the anime");
+        System.out.println("Option 8: Save and exit");
     }
 
-    private void addFromCatalog () {
+    private void addFromCatalog() {
 
     }
 
     private void viewList() {
+        if (watchList.getEntries().isEmpty()) {
+            System.out.println("The list is empty.");
+        } else {
+            for (WatchListEntry entry : watchList.getEntries()) {
+                System.out.println();
+                System.out.println("Title: " + entry.getAnime().getTitle());
+                System.out.println("Status: " + entry.getStatus());
+
+                if (entry.getScore() == null) {
+                    System.out.println("Score: N/A");
+                } else {
+                    System.out.println("Score: " + entry.getScore());
+                }
+
+                System.out.println("Episode watched out of total episodes: " + entry.getEpisodesWatched() + "/" + entry.getAnime().getTotalEpisodes());
+                System.out.println("Total duration: " + entry.getAnime().getTotalDuration());
+            }
+        }
+    }
+
+    private void searchByTitle() {
 
     }
 
-    private void searchByTitle () {
-
-    }
-
-    private void setStatus () {
+    private void setStatus() {
 
     }
 
@@ -48,8 +79,13 @@ public class Menu {
 
     }
 
-    private void saveAndExit () {
-
+    private void saveAndExit() {
+        try {
+            storage.save(watchList, "watchlist.txt");
+            System.out.println("List saved.");
+        } catch (IOException e) {
+            System.out.println("Couldn't save the list. (" + e.getMessage() + ").");
+        }
     }
 
     public void run() {
@@ -57,25 +93,34 @@ public class Menu {
         while (running) {
             printMenu();
             String options = scanner.nextLine();
-            switch(options) {
-                case "1": addFromCatalog();
-                break;
-                case "2": viewList();
-                break;
-                case "3": searchByTitle();
-                break;
-                case "4": setStatus();
-                break;
-                case "5": setScore();
-                break;
-                case "6": setEpisodesWatched();
-                break;
-                case "7": removeAnime();
-                break;
-                case "8": saveAndExit();
-                running = false;
-                break;
-                default: System.out.println("Choose a number: 1-8.");
+            switch (options) {
+                case "1":
+                    addFromCatalog();
+                    break;
+                case "2":
+                    viewList();
+                    break;
+                case "3":
+                    searchByTitle();
+                    break;
+                case "4":
+                    setStatus();
+                    break;
+                case "5":
+                    setScore();
+                    break;
+                case "6":
+                    setEpisodesWatched();
+                    break;
+                case "7":
+                    removeAnime();
+                    break;
+                case "8":
+                    saveAndExit();
+                    running = false;
+                    break;
+                default:
+                    System.out.println("Choose a number: 1-8.");
             }
         }
     }

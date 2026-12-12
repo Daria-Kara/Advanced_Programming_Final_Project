@@ -18,6 +18,9 @@ public class Main {
         }
 
         List<Anime> catalog = new ArrayList<>();
+        catalog.add(new Movie("One Piece Film: Red", 2022, "Pirate movie.", "Action", 115));
+        catalog.add(new TVSeries("Ao no Hako", 2024, "Girl playing badminton, boy playing basketball.", "Romance", 24, 20));
+        catalog.add(new OVA("Kekkai Sensen: Ousama no Restaurant no Ousama", 2016, "A lot of fights.", "Action", 1, 20));
 
         Scanner scanner = new Scanner(System.in);
 
