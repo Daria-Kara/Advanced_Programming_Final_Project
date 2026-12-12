@@ -25,7 +25,7 @@ public class Menu {
         System.out.println("Choose an option: ");
         System.out.println("Option 1: Add the anime");
         System.out.println("Option 2: View the list");
-        System.out.println("Option 3: Search by title");
+        System.out.println("Option 3: Search my list by title");
         System.out.println("Option 4: Set the status");
         System.out.println("Option 5: Set the score");
         System.out.println("Option 6: Set the episodes watched");
@@ -99,7 +99,20 @@ public class Menu {
     }
 
     private void setStatus() {
+        System.out.print("Write the title to search for: ");
+        String title = scanner.nextLine();
 
+        System.out.println("The valid statuses are: Watching, Completed, On-Hold, Dropped, Plan to Watch.");
+        System.out.print("Write the new status: ");
+        String newStatus = scanner.nextLine();
+
+        try {
+            WatchListEntry entry = watchList.searchByTitle(title);
+            entry.setStatus(newStatus);
+            System.out.println("The status of " + entry.getAnime().getTitle() + " successfully changed to " + newStatus);
+        } catch (AnimeNotFoundException | InvalidStatusException e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     private void setScore() {
