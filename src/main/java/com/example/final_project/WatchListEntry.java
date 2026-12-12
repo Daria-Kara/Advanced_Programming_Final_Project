@@ -42,6 +42,9 @@ public class WatchListEntry {
         for (String s : validStatus) {
             if (s.equals(status)) {
                 this.status = status;
+                if (status.equals("Completed")) {
+                    this.episodesWatched = anime.getTotalEpisodes();
+                }
                 return;
             }
         }
