@@ -168,7 +168,15 @@ public class Menu {
     }
 
     private void removeAnime() {
+        System.out.print("Write the title to search for: ");
+        String title = scanner.nextLine();
 
+        try {
+            watchList.removeAnime(title);
+            System.out.println("Anime removed from your list.");
+        } catch (AnimeNotFoundException e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     private void saveAndExit() {
