@@ -30,7 +30,7 @@ Option 4: The valid statuses are: Watching, Completed, On-Hold, Dropped, Plan to
 Option 5: The valid scores are: 1-10 or NA (no score).
 Option 6: The maximum amount of episodes that can be entered is the same as the total episodes. It also has to be a whole number.
 
-You have to press option 8 for it to be saved into "watchlist.txt". Until then it is stores in the memory, which means that if you close the program, the changes won't be saved.
+You have to press option 8 for it to be saved into "watchlist.txt". Until then it stores in the memory, which means that if you close the program, the changes won't be saved.
 
 
 ---
@@ -59,4 +59,21 @@ Object Oriented Programming (OOP) concepts used:
 
 1. Abstraction: 'Anime' is an abstract class with abstract methods that each subclass implements
 2. Inheritance: 'Movie', 'TVSeries' and 'OVA' extend 'Anime' and reuse the fields and getters ("is-a" relationship)
-3. 
+3. Polymorphism: getTotalDuration and getTotalEpisodes are called on from 'Anime' as a reference and then run in the respective subclass version
+4. Encapsulation: the methods in WatchListEntry needs to be validated first before being assigned
+5. Custom exceptions: five custom exception classes that are thrown by the methods and WatchList, and then caught in the Menu alongside FileStorage
+6. Input/Output Operations: BufferedWriter and BufferedReader used in FileStorage
+7. Collections: Both the catalog and the entries use ArrayList
+
+
+---
+
+Limitations:
+
+- 'OVA' and 'TVSeries' have very similar code, which could be improved upon in the future.
+- The users cannot add new anime to the catalog. It is hard-coded into Main, which in the future could be expanded upon (especially as otherwise, you would need to add all of the current anime in existance and keep updating it as new anime came out)
+- The "|" is used as a delimiter, as the Anime name could have a colon and the synopsis could have a comma. However if either one has "|" inside of them, it breaks the save file format.
+- The search requires the full exact title, which might be difficult to type every single time, especially if the title is long.
+- The status needs to be typed out exactly as shown.
+- If any error occurs before the user is able to save by using option 8, the changes that were not saved are lost.
+- If the status changes from Completed to another one, the episodes need to be manually changed to how much the user watched. Otherwise, the episodes watched stay as the total amount of episodes.
