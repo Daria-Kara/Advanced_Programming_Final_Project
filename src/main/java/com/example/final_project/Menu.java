@@ -24,7 +24,7 @@ public class Menu {
         System.out.println("The Anime List");
         System.out.println("Choose an option: ");
         System.out.println("Option 1: Add the anime");
-        System.out.println("Option 2: View the list");
+        System.out.println("Option 2: View the list (catalog)");
         System.out.println("Option 3: Search my list by title");
         System.out.println("Option 4: Set the status");
         System.out.println("Option 5: Set the score");
