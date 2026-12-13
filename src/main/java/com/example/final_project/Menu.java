@@ -147,7 +147,24 @@ public class Menu {
     }
 
     private void setEpisodesWatched() {
+        System.out.print("Write the title to search for: ");
+        String title = scanner.nextLine();
 
+        System.out.println("The maximum amount of episodes that can be entered is the same as the total episodes.");
+        System.out.print("Write the new episodes watched amount: ");
+        String newEpisodesWatched = scanner.nextLine();
+
+        try {
+            WatchListEntry entry = watchList.searchByTitle(title);
+            int episodesWatched = Integer.parseInt(newEpisodesWatched);
+            entry.setEpisodesWatched(episodesWatched);
+
+            System.out.println("The episodes watched of " + entry.getAnime().getTitle() + " successfully changed to " + episodesWatched);
+        } catch (AnimeNotFoundException | InvalidEpisodesException e) {
+            System.out.println(e.getMessage());
+        } catch (NumberFormatException e) {
+            System.out.println("Enter a whole number.");
+        }
     }
 
     private void removeAnime() {
