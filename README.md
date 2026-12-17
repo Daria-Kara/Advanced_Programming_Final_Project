@@ -1,6 +1,8 @@
 Final project for Advanced Programming (B202C Advanced Programming (WS0926))
 Made by Daria Karakalchev (GH1050200)
+
 Link to the GitHub repository: https://github.com/Daria-Kara/Advanced_Programming_Final_Project
+
 Link to the recorded video demonstration: https://youtu.be/rVOD1zYxXCI
 
 This is a console application, for the user to store the anime (Japanese cartoons) they have watched based on the anime currently available in the catalog. Inspired by the popular website MyAnimeList (https://myanimelist.net), this Java application has my own take on it, as that website may be too complex for people that want to simply store the anime they have seen.
